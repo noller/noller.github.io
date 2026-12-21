@@ -1,13 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xAct_bench · Johannes Noller</title>
+  <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
-  <h1>Hello from /xAct-bench</h1>
-  <p>This subpage is now live.</p>
-  <p><a href="/">Back to home</a></p>
+  <nav class="stripe" aria-label="Site">
+    <span class="research-mark" aria-hidden="true"></span>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../gravity-ucl/index.html">Gravity@UCL</a></li>
+      <li><a href="../research-areas/index.html">Research Areas</a></li>
+      <li><a href="index.html" aria-current="page"><span class="benchmark">xAct_bench</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="wide">
+    <h1><span class="benchmark">xAct_bench</span></h1>
+
+    <!-- Intro: the user's text (2026-12-21), shortened from the paper abstract (no paper link yet: TODO T07) -->
+    <div class="prose">
+      <p><span class="benchmark">xAct_bench</span> is our AI benchmark measuring how capable current large language models (LLMs) are at
+      research-level calculations in theoretical cosmology and gravitational wave physics. The benchmark contains
+      20 tasks, manually written, solved and checked, and we assess how well a wide range of LLMs solve these tasks
+      by producing a reproducible, verifiable and explicit derivation in Mathematica/Wolfram with the help of the
+      widely used tensor-algebra package xAct. We find that the benchmark efficiently discriminates between models, and that there are interesting,
+      domain-specific differences in capability when compared with more general LLM benchmarks. Since any benchmark snapshot ages quickly as new LLMs are released, this page is the live, regularly
+      updated version of <span class="benchmark">xAct_bench</span>.</p>
+    </div>
+
+    <h2>Performance vs cost</h2>
+    <div class="figure">
+      <div class="plot-col">
+        <div class="plot" id="plot-cost"></div>
+      </div>
+      <div class="models" id="models-cost" role="group" aria-label="Models shown in the cost figure"></div>
+    </div>
+    <p class="caption"><!-- Paper caption (xAct_bench_v5.tex), cross-references adapted to this page -->
+        <span class="benchmark">xAct_bench</span> score versus the average API cost per task across tested models and effort settings. We stress
+        the cost shown is &lsquo;API equivalent&rsquo; in the sense that the actual cost to a researcher can differ
+        depending on if they have a subscription (and, if so, which one). Nevertheless, API-equivalent cost is a good
+        relative measure of the amount of subscription-included usage that is used up by a task, at least when
+        comparing models by the same provider. The dashed line marks the Pareto frontier, i.e. the best scoring model
+        for a given cost, which almost exclusively consists of OpenAI models: Luna, then Terra, then Astra/Sol, with
+        only Haiku as a model from a different provider. The best performing models are Astra 6.3, Sol 6.2 and Fable
+        5.2, all reaching a score of 93.3% with their max effort settings, although the way this score is reached
+        differs. It is noteworthy that all tasks are correctly solved by at least some configurations of LLMs and
+        effort levels (and likewise all tasks are also failed by at least some configurations, so all provide some
+        discriminating power). Below this top tier of LLMs, Neon, Opus and Sonnet are in a close second tier (with max
+        effort for Opus and Sonnet). To prevent overcrowding of the plot, we are here by default only showing Astra
+        6.3 and Sol 6.2; the other Astra and Sol models can be added from the list on the right.
+        * A single run per task.</p>
+
+    <h2>Comparison with other benchmarks</h2>
+    <div class="figure">
+      <div class="plot-col">
+        <div class="plot" id="plot-comparison"></div>
+      </div>
+      <div class="models" id="models-comparison" role="group" aria-label="Models shown in the benchmark comparison"></div>
+    </div>
+    <p class="caption"><!-- Paper caption (xAct_bench_v5.tex), cross-references adapted to this page -->
+        Comparison of benchmark scores for LLMs for three benchmarks: <span class="benchmark">xAct_bench</span>, Terminal-Bench-Science
+        Physical Sciences and the Artificial Analysis Intelligence Index. To facilitate comparison with these other
+        benchmarks we here focus on the score for the maximum effort setting of a given LLM. Models are ordered by
+        <span class="benchmark">xAct_bench</span> score.
+        &dagger; Gemini Helium's Intelligence Index value is from the index's newer version 5.1;
+        the other models' values are from version 5.0.</p>
+
+    <h2>Performance vs time</h2>
+    <div class="figure">
+      <div class="plot-col">
+        <div class="plot" id="plot-time"></div>
+      </div>
+      <div class="models" id="models-time" role="group" aria-label="Models shown in the time figure"></div>
+    </div>
+    <p class="caption"><!-- Paper caption (xAct_bench_v5.tex), cross-references adapted to this page -->
+        Here we compare the <span class="benchmark">xAct_bench</span> score vs average time taken to complete a task, so the same as the
+        cost figure above, but with average cost replaced by average time taken. As before, the dashed line marks the
+        &lsquo;Pareto frontier&rsquo;, i.e. the line connecting best-performing LLMs for a given time
+        &lsquo;budget&rsquo;. Roughly speaking, we see that OpenAI models are the most time-efficient, followed by
+        Anthropic models, followed by Gemini/Google models as well as open-weight models such as Kimi K3.1 Pro and
+        DeepSeek V4.1 Flash. MiMo-V2.6-Pro and GLM 5.3 do not make significant progress and time out on most tasks, so
+        their time-taken is effectively set by the 1-hour time limit of the benchmark. It is also noticeable that
+        increased effort does not always imply increased time taken, but sometimes a more efficient approach taken by
+        higher effort models can lead to an overall reduction in time (relative to a lower effort run).
+        * A single run per task.</p>
+
+    <h2>Performance vs tokens</h2>
+    <div class="figure">
+      <div class="plot-col">
+        <div class="plot" id="plot-tokens"></div>
+      </div>
+      <div class="models" id="models-tokens" role="group" aria-label="Models shown in the tokens figure"></div>
+    </div>
+    <p class="caption"><!-- Paper caption (xAct_bench_v5.tex), cross-references adapted to this page -->
+        <span class="benchmark">xAct_bench</span> score versus the average number of tokens used per task attempt (input plus output
+        tokens), for the same configurations as in the cost figure above. As for the cost axis there, the token axis
+        is logarithmic and inverted, so more token-efficient configurations lie further to the right. Token use varies
+        by about two orders of magnitude, from about 0.2 million tokens per attempt for Astra 6.3 at low effort, which
+        nevertheless scores 92%, to almost 18 million for Gemini 3.8 Flash at high effort. OpenAI models and Fable 5.2
+        reach the top scores with the fewest tokens, while most Gemini configurations are less token-efficient on
+        average. * A single run per task.</p>
+  </main>
+  <footer class="site-footer">© Johannes Noller 2026</footer>
+
+  <script src="../js/plotly-basic-3.7.0.min.js"></script>
+  <script src="data.js"></script>
+  <script src="plots.js"></script>
 </body>
 </html>
